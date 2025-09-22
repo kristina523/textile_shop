@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Карта - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<h1>🗺️ Как нас найти</h1>
+
+<div class="map-info">
+    <div class="card">
+        <h2>📍 Наш адрес</h2>
+        <p><strong>г. Москва, ул. Примерная, д. 123</strong></p>
+        <p>Индекс: 123456</p>
+    </div>
+    
+    <div class="card">
+        <h2>🚇 Схема проезда</h2>
+        <div class="transport-info">
+            <div class="transport-item">
+                <h3>🚇 Метро</h3>
+                <p>Станция "Примерная" - 5 минут пешком</p>
+                <p>Выход №2, прямо по улице Примерной</p>
+            </div>
+            
+            <div class="transport-item">
+                <h3>🚌 Автобусы</h3>
+                <p>Маршруты: 123, 456, 789</p>
+                <p>Остановка: "Текстильный магазин"</p>
+            </div>
+            
+            <div class="transport-item">
+                <h3>🚗 На автомобиле</h3>
+                <p>Съезд с Садового кольца на ул. Примерную</p>
+                <p>Парковка для клиентов бесплатная</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>🅿️ Парковка</h2>
+        <div class="parking-info">
+            <p><strong>Бесплатная парковка для клиентов</strong></p>
+            <ul>
+                <li>20 парковочных мест</li>
+                <li>Работает с 9:00 до 21:00</li>
+                <li>Охраняемая территория</li>
+                <li>Места для инвалидов</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>⏰ Время работы</h2>
+        <div class="schedule">
+            <div class="schedule-item">
+                <strong>Магазин:</strong>
+                <p>Пн-Пт: 9:00 - 20:00</p>
+                <p>Сб-Вс: 10:00 - 18:00</p>
+            </div>
+            <div class="schedule-item">
+                <strong>Доставка:</strong>
+                <p>Ежедневно: 10:00 - 19:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="contact-actions">
+    <a href="{% url 'shop:contacts' %}" class="btn btn-primary">Контакты</a>
+    <a href="{% url 'shop:home' %}" class="btn btn-secondary">Вернуться на главную</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}

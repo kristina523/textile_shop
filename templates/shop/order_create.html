@@ -1,0 +1,176 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-shopping-cart"></i> Оформление заказа
+            </h1>
+            
+            {% if cart %}
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Информация о заказе</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if form.errors %}
+                                    <div class="alert alert-danger">
+                                        <h6><i class="fas fa-exclamation-triangle"></i> Ошибки в форме:</h6>
+                                        <ul class="mb-0">
+                                            {% for field, errors in form.errors.items %}
+                                                {% for error in errors %}
+                                                    <li>{{ error }}</li>
+                                                {% endfor %}
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+
+                                <form method="post">
+                                    {% csrf_token %}
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="{{ form.phone.id_for_label }}" class="form-label">
+                                                    <i class="fas fa-phone"></i> Телефон *
+                                                </label>
+                                                {{ form.phone }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="{{ form.email.id_for_label }}" class="form-label">
+                                                    <i class="fas fa-envelope"></i> Email *
+                                                </label>
+                                                {{ form.email }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="{{ form.delivery_method.id_for_label }}" class="form-label">
+                                            <i class="fas fa-truck"></i> Способ доставки *
+                                        </label>
+                                        {{ form.delivery_method }}
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="{{ form.delivery_address.id_for_label }}" class="form-label">
+                                            <i class="fas fa-map-marker-alt"></i> Адрес доставки
+                                        </label>
+                                        {{ form.delivery_address }}
+                                        <div class="form-text">
+                                            Укажите полный адрес для курьерской доставки
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="{{ form.notes.id_for_label }}" class="form-label">
+                                            <i class="fas fa-sticky-note"></i> Комментарии к заказу
+                                        </label>
+                                        {{ form.notes }}
+                                        <div class="form-text">
+                                            Дополнительная информация для курьера или менеджера
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-credit-card"></i> Подтвердить заказ
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Состав заказа</h5>
+                            </div>
+                            <div class="card-body">
+                                {% for item in cart_items %}
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <h6 class="mb-0">{{ item.product.name }}</h6>
+                                            <small class="text-muted">{{ item.quantity }} шт.</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong>{{ item.total_price|floatformat:2 }} ₽</strong>
+                                        </div>
+                                    </div>
+                                    {% if not forloop.last %}<hr class="my-2">{% endif %}
+                                {% endfor %}
+                                
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <strong>Итого:</strong>
+                                    <strong class="text-primary fs-5">{{ cart.get_total_price|floatformat:2 }} ₽</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Информация о доставке -->
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-info-circle"></i> Информация о доставке
+                                </h6>
+                                <ul class="list-unstyled small">
+                                    <li><strong>Самовывоз:</strong> Бесплатно</li>
+                                    <li><strong>Курьерская доставка:</strong> 300 ₽</li>
+                                    <li><strong>Почтовая доставка:</strong> 200 ₽</li>
+                                    <li><strong>Бесплатная доставка:</strong> от 3000 ₽</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Информация об оплате -->
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-credit-card"></i> Способы оплаты
+                                </h6>
+                                <ul class="list-unstyled small">
+                                    <li><i class="fas fa-check text-success"></i> Наличными при получении</li>
+                                    <li><i class="fas fa-check text-success"></i> Банковской картой</li>
+                                    <li><i class="fas fa-check text-success"></i> Онлайн оплата</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+                    <h3 class="text-muted">Ваша корзина пуста</h3>
+                    <p class="text-muted mb-4">
+                        Добавьте товары в корзину, чтобы оформить заказ
+                    </p>
+                    <a href="{% url 'shop:catalog' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag"></i> Перейти к покупкам
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Автоматическое заполнение email из профиля пользователя
+document.addEventListener('DOMContentLoaded', function() {
+    const emailField = document.getElementById('{{ form.email.id_for_label }}');
+    if (emailField && !emailField.value && '{{ user.email }}') {
+        emailField.value = '{{ user.email }}';
+    }
+});
+</script>
+{% endblock %}

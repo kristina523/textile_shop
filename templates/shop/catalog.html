@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Каталог - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<h1>📚 Полный каталог</h1>
+
+{% if user.is_staff %}
+<div class="admin-actions mb-3">
+    <a href="{% url 'shop:admin_add_product' %}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Добавить товар
+    </a>
+    <a href="{% url 'shop:admin_products' %}" class="btn btn-info">
+        <i class="fas fa-cogs"></i> Управление товарами
+    </a>
+</div>
+{% endif %}
+
+<div class="catalog-header">
+    <div class="catalog-stats">
+        <p>Всего товаров: <strong>{{ total_products }}</strong></p>
+        <p>Активных товаров: <strong>{{ active_products }}</strong></p>
+    </div>
+</div>
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-header">
+            <h3>{{ product.name }}</h3>
+        </div>
+        <div class="product-content">
+            <p class="product-description">{{ product.short_description|truncatewords:25 }}</p>
+            
+            <div class="product-price">
+                {% if product.discount_price %}
+                    <span class="price-discount">{{ product.discount_price }} ₽</span>
+                    <small class="price-original">{{ product.price }} ₽</small>
+                {% else %}
+                    <span class="price-normal">{{ product.price }} ₽</span>
+                {% endif %}
+            </div>
+            
+            {% if product.category %}
+            <div class="product-category">
+                <small>Категория: {{ product.category.name }}</small>
+            </div>
+            {% endif %}
+            
+            <div class="product-actions">
+                <a href="{% url 'shop:product_detail' product.id %}" class="btn btn-primary">Подробнее</a>
+                <form method="post" action="{% url 'shop:cart_add' product.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </form>
+                {% if user.is_staff %}
+                    <a href="{% url 'shop:admin_edit_product' product.id %}" class="btn btn-warning btn-sm">
+                        <i class="fas fa-edit"></i> Редактировать
+                    </a>
+                    <a href="{% url 'shop:admin_delete_product' product.id %}" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash"></i> Удалить
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <h2>Товары скоро появятся!</h2>
+    <p>Мы работаем над наполнением каталога. Скоро здесь будут представлены лучшие товары для вашего дома.</p>
+    <a href="{% url 'shop:home' %}" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endif %}
+
+<div class="action-section">
+    <a href="{% url 'shop:home' %}" class="btn btn-secondary">Вернуться на главную</a>
+    <a href="{% url 'shop:categories' %}" class="btn btn-primary">Категории</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}

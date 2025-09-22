@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Новости и акции</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-8">
+        <div class="card">
+            <div class="card-body">
+                <h2>🔥 Акция месяца!</h2>
+                <p class="text-muted">21 сентября 2024</p>
+                <p>Скидка до 50% на все постельное белье из хлопка! Акция действует до конца месяца. Успейте приобрести качественное постельное белье по выгодным ценам.</p>
+                <a href="{% url 'shop:products' %}" class="btn btn-danger">Посмотреть товары</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h2>🆕 Новые поступления</h2>
+                <p class="text-muted">15 сентября 2024</p>
+                <p>В нашем магазине появились новые коллекции штор и гардин от ведущих производителей. Современные дизайны и качественные материалы для вашего дома.</p>
+                <a href="{% url 'shop:catalog' %}" class="btn btn-primary">Посмотреть каталог</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h2>📦 Бесплатная доставка</h2>
+                <p class="text-muted">10 сентября 2024</p>
+                <p>Теперь при заказе от 5000 рублей доставка по Москве бесплатная! Экономьте на доставке и получайте товары прямо к порогу.</p>
+                <a href="{% url 'shop:delivery' %}" class="btn btn-success">Условия доставки</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h2>🎁 Подарочные сертификаты</h2>
+                <p class="text-muted">5 сентября 2024</p>
+                <p>Теперь вы можете приобрести подарочные сертификаты на любую сумму. Идеальный подарок для близких! Сертификаты действительны в течение года.</p>
+                <button class="btn btn-warning">Купить сертификат</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-4">
+        <div class="card">
+            <div class="card-body">
+                <h3>Подписка на новости</h3>
+                <p>Получайте информацию о новых товарах, акциях и скидках на email.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Ваш email">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h3>Архив новостей</h3>
+                <ul>
+                    <li><a href="#">Август 2024</a></li>
+                    <li><a href="#">Июль 2024</a></li>
+                    <li><a href="#">Июнь 2024</a></li>
+                    <li><a href="#">Май 2024</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h3>Следите за нами</h3>
+                <p>📱 Instagram: @textile_shop<br>
+                📘 VK: vk.com/textile_shop<br>
+                📺 YouTube: Textile Shop TV</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}

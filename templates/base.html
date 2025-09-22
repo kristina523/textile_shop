@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Домашний текстиль и постельное белье{% endblock %}</title>
+    
+    {% load static %}
+    
+    <!-- Базовые стили -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    
+    <!-- Стили шапки и навигации -->
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    
+    <!-- Стили футера -->
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="{% url 'shop:home' %}" class="logo">🏠 Магазин домашнего текстиля</a>
+                <div class="user-info">
+                    {% if user.is_authenticated %}
+                        <span>Привет, {{ user.username }}!</span>
+                        {% if user.is_staff %}
+                            <a href="/admin/" class="btn btn-secondary" style="margin-left: 10px;">Админка</a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигационная панель -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="{% url 'shop:home' %}" class="nav-link">Главная</a>
+                <a href="{% url 'shop:about' %}" class="nav-link">О нас</a>
+                <a href="{% url 'shop:products' %}" class="nav-link">Продукция</a>
+                <a href="{% url 'shop:categories' %}" class="nav-link">Категории</a>
+                <a href="{% url 'shop:catalog' %}" class="nav-link">Каталог</a>
+                <a href="{% url 'shop:contacts' %}" class="nav-link">Контакты</a>
+                <a href="{% url 'shop:map' %}" class="nav-link">Карта</a>
+                
+                <!-- Корзина и заказы -->
+                <a href="{% url 'shop:cart_detail' %}" class="nav-link cart-link">
+                    <i class="fas fa-shopping-cart"></i> Корзина
+                </a>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'shop:user_orders' %}" class="nav-link">Мои заказы</a>
+                    <a href="{% url 'shop:logout' %}" class="nav-link">Выйти</a>
+                {% else %}
+                    <a href="{% url 'shop:login' %}" class="nav-link">Войти</a>
+                    <a href="{% url 'shop:register' %}" class="nav-link">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основное содержание -->
+    <main>
+        <div class="container">
+            <!-- Сообщения пользователю -->
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Уникальный контент страницы -->
+            <div class="content-wrapper">
+                {% block content %}
+                <h1>Добро пожаловать в наш магазин!</h1>
+                <p>Здесь вы найдете широкий ассортимент качественного домашнего текстиля и постельного белья.</p>
+                {% endblock %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Нижний колонтитул -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Магазин домашнего текстиля и постельного белья. Все права защищены.</p>
+                <p>Качественные товары для уюта вашего дома</p>
+                
+                <div class="footer-links">
+                    <a href="{% url 'shop:about' %}" class="footer-link">О нас</a>
+                    <a href="{% url 'shop:contacts' %}" class="footer-link">Контакты</a>
+                    <a href="{% url 'shop:map' %}" class="footer-link">Карта</a>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">📘</a>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>Создано с ❤️ для вашего комфорта</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

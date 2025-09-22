@@ -1,0 +1,344 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Хлебные крошки -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'shop:home' %}">Главная</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'shop:catalog' %}">Каталог</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-6">
+            <!-- Галерея изображений -->
+            <div class="product-gallery">
+                {% if product.images.all %}
+                    <div id="mainImage" class="main-image mb-3">
+                        <img src="{{ product.images.first.image.url }}" 
+                             alt="{{ product.name }}" 
+                             class="img-fluid rounded shadow">
+                    </div>
+                    
+                    {% if product.images.count > 1 %}
+                        <div class="thumbnail-images">
+                            {% for image in product.images.all %}
+                                <img src="{{ image.image.url }}" 
+                                     alt="{{ product.name }}" 
+                                     class="img-thumbnail me-2 mb-2 thumbnail-img"
+                                     style="width: 80px; height: 80px; object-fit: cover; cursor: pointer;"
+                                     onclick="changeMainImage('{{ image.image.url }}')">
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="no-image-placeholder bg-light rounded d-flex align-items-center justify-content-center" 
+                         style="height: 400px;">
+                        <i class="fas fa-image fa-5x text-muted"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="product-info">
+                <h1 class="product-title mb-3">{{ product.name }}</h1>
+                
+                <!-- Артикул -->
+                <p class="text-muted mb-3">
+                    <i class="fas fa-barcode"></i> Артикул: {{ product.sku }}
+                </p>
+                
+                <!-- Цена -->
+                <div class="price-section mb-4">
+                    {% if product.discount_price %}
+                        <div class="d-flex align-items-center">
+                            <span class="h3 text-primary me-3">{{ product.discount_price|floatformat:2 }} ₽</span>
+                            <span class="text-muted text-decoration-line-through me-3">{{ product.price|floatformat:2 }} ₽</span>
+                            <span class="badge bg-danger">{{ product.discount_percentage }}% скидка</span>
+                        </div>
+                    {% else %}
+                        <span class="h3 text-primary">{{ product.price|floatformat:2 }} ₽</span>
+                    {% endif %}
+                </div>
+                
+                <!-- Характеристики -->
+                <div class="product-specs mb-4">
+                    {% if product.material %}
+                        <p><strong>Материал:</strong> {{ product.material }}</p>
+                    {% endif %}
+                    {% if product.color %}
+                        <p><strong>Цвет:</strong> {{ product.color }}</p>
+                    {% endif %}
+                    {% if product.size %}
+                        <p><strong>Размер:</strong> {{ product.size }}</p>
+                    {% endif %}
+                    {% if product.weight %}
+                        <p><strong>Вес:</strong> {{ product.weight }} кг</p>
+                    {% endif %}
+                    {% if product.dimensions %}
+                        <p><strong>Размеры:</strong> {{ product.dimensions }}</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Форма добавления в корзину -->
+                <div class="add-to-cart-section mb-4">
+                    <form action="{% url 'shop:cart_add' product.id %}" method="post" class="add-to-cart-form">
+                        {% csrf_token %}
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <label for="{{ cart_product_form.quantity.id_for_label }}" class="form-label">
+                                    Количество:
+                                </label>
+                                {{ cart_product_form.quantity }}
+                            </div>
+                            <div class="col-md-8">
+                                <button type="submit" class="btn btn-success btn-lg w-100">
+                                    <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Рейтинг -->
+                {% if product.rating > 0 %}
+                    <div class="rating-section mb-4">
+                        <div class="d-flex align-items-center">
+                            <div class="rating-stars me-2">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= product.rating %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% else %}
+                                        <i class="far fa-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <span class="rating-value">{{ product.rating|floatformat:1 }}</span>
+                            <span class="text-muted ms-2">({{ product.review_count }} отзывов)</span>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Действия -->
+                <div class="product-actions">
+                    <a href="{% url 'shop:catalog' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Назад к каталогу
+                    </a>
+                    <a href="{% url 'shop:cart_detail' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-shopping-cart"></i> Перейти в корзину
+                    </a>
+                    {% if user.is_staff %}
+                        <hr class="my-3">
+                        <div class="admin-actions">
+                            <h6 class="text-muted mb-2">Административные действия:</h6>
+                            <a href="{% url 'shop:admin_edit_product' product.id %}" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i> Редактировать товар
+                            </a>
+                            <a href="{% url 'shop:admin_delete_product' product.id %}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i> Удалить товар
+                            </a>
+                            <a href="{% url 'shop:admin_products' %}" class="btn btn-info btn-sm">
+                                <i class="fas fa-cogs"></i> Управление товарами
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Описание товара -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Описание товара
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if product.description %}
+                        <div class="product-description">
+                            {{ product.description|linebreaks }}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Описание товара не предоставлено.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Отзывы -->
+    {% if reviews %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-comments"></i> Отзывы покупателей
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% for review in reviews %}
+                            <div class="review-item mb-4 {% if not forloop.last %}border-bottom pb-3{% endif %}">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <strong>{{ review.user.first_name|default:review.user.username }}</strong>
+                                        <div class="rating-stars">
+                                            {% for i in "12345" %}
+                                                {% if forloop.counter <= review.rating %}
+                                                    <i class="fas fa-star text-warning"></i>
+                                                {% else %}
+                                                    <i class="far fa-star text-muted"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                                </div>
+                                {% if review.comment %}
+                                    <p class="mb-0">{{ review.comment }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    <!-- Форма добавления отзыва -->
+    {% if user.is_authenticated %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-edit"></i> Оставить отзыв
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="{{ review_form.rating.id_for_label }}" class="form-label">
+                                            Оценка *
+                                        </label>
+                                        {{ review_form.rating }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="{{ review_form.comment.id_for_label }}" class="form-label">
+                                    Комментарий
+                                </label>
+                                {{ review_form.comment }}
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Отправить отзыв
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i>
+                    <a href="{% url 'shop:login' %}" class="text-decoration-none">Войдите в систему</a>, 
+                    чтобы оставить отзыв о товаре.
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+// Смена главного изображения
+function changeMainImage(imageUrl) {
+    document.getElementById('mainImage').innerHTML = 
+        '<img src="' + imageUrl + '" alt="{{ product.name }}" class="img-fluid rounded shadow">';
+}
+
+// AJAX добавление в корзину
+document.addEventListener('DOMContentLoaded', function() {
+    const addToCartForm = document.querySelector('.add-to-cart-form');
+    if (addToCartForm) {
+        addToCartForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            formData.append('X-Requested-With', 'XMLHttpRequest');
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Показать уведомление об успехе
+                    showNotification(data.message, 'success');
+                    
+                    // Обновить счетчик корзины в шапке (если есть)
+                    updateCartCounter(data.cart_summary);
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Ошибка при добавлении товара в корзину', 'error');
+            });
+        });
+    }
+});
+
+// Функция показа уведомлений
+function showNotification(message, type) {
+    // Создаем элемент уведомления
+    const notification = document.createElement('div');
+    notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+    notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Автоматически скрываем через 3 секунды
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
+    }, 3000);
+}
+
+// Обновление счетчика корзины
+function updateCartCounter(cartSummary) {
+    const cartCounter = document.querySelector('.cart-counter');
+    if (cartCounter && cartSummary) {
+        cartCounter.textContent = cartSummary.total_quantity;
+    }
+}
+</script>
+{% endblock %}

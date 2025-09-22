@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <h1>Добро пожаловать в наш магазин!</h1>
+    <p class="lead">Мы предлагаем широкий ассортимент качественного домашнего текстиля и постельного белья для создания уюта в вашем доме.</p>
+</div>
+
+<div class="featured-section">
+    <h2>🌟 Рекомендуемые товары</h2>
+    
+    {% if featured_products %}
+    <div class="card-grid">
+        {% for product in featured_products %}
+        <div class="card">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.short_description|truncatewords:15 }}</p>
+            <div class="price-info">
+                <strong>Цена:</strong>
+                {% if product.discount_price %}
+                    <span class="price-discount">{{ product.discount_price }} ₽</span>
+                    <small class="price-original">{{ product.price }} ₽</small>
+                {% else %}
+                    <span class="price-normal">{{ product.price }} ₽</span>
+                {% endif %}
+            </div>
+            <div class="card-actions">
+                <a href="{% url 'shop:product_detail' product.id %}" class="btn btn-primary">Подробнее</a>
+                <form method="post" action="{% url 'shop:cart_add' product.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <h3>Товары скоро появятся!</h3>
+        <p>Мы работаем над наполнением каталога. Скоро здесь будут представлены лучшие товары для вашего дома.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="categories-section">
+    <h2>📂 Категории товаров</h2>
+    
+    {% if categories %}
+    <div class="card-grid">
+        {% for category in categories %}
+        <div class="card">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description|truncatewords:20 }}</p>
+            <a href="{% url 'shop:products' %}?category={{ category.id }}" class="btn btn-primary">Посмотреть товары</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <h3>Категории в разработке</h3>
+        <p>Мы создаем удобную структуру каталога для вашего удобства.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div class="advantages-section">
+    <h2>✨ Почему выбирают нас?</h2>
+    <div class="card">
+        <div class="advantages-list">
+            <div class="advantage-item">✅ Только качественные материалы</div>
+            <div class="advantage-item">✅ Широкий ассортимент</div>
+            <div class="advantage-item">✅ Доступные цены</div>
+            <div class="advantage-item">✅ Быстрая доставка</div>
+            <div class="advantage-item">✅ Гарантия качества</div>
+        </div>
+    </div>
+</div>
+
+<div class="system-info">
+    <div class="card">
+        <h3>🎉 Система шаблонов работает!</h3>
+        <p>Эта страница демонстрирует работу механизма наследования шаблонов Django.</p>
+        <div class="action-buttons">
+            <a href="{% url 'shop:products' %}" class="btn btn-primary">Продукция</a>
+            <a href="{% url 'shop:categories' %}" class="btn btn-secondary">Категории</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}

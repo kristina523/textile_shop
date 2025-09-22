@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Продукция - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<h1>Наша продукция</h1>
+
+{% if user.is_staff %}
+<div class="admin-actions mb-3">
+    <a href="{% url 'shop:admin_add_product' %}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Добавить товар
+    </a>
+    <a href="{% url 'shop:admin_products' %}" class="btn btn-info">
+        <i class="fas fa-cogs"></i> Управление товарами
+    </a>
+</div>
+{% endif %}
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <h3>{{ product.name }}</h3>
+        <p class="product-description">{{ product.short_description|truncatewords:20 }}</p>
+        
+        <div class="product-price">
+            {% if product.discount_price %}
+                <span class="price-discount">{{ product.discount_price }} ₽</span>
+                <small class="price-original">{{ product.price }} ₽</small>
+            {% else %}
+                <span class="price-normal">{{ product.price }} ₽</span>
+            {% endif %}
+        </div>
+        
+        <div class="product-actions">
+            <a href="{% url 'shop:product_detail' product.id %}" class="btn btn-primary">Подробнее</a>
+            {% if user.is_staff %}
+                <a href="{% url 'shop:admin_edit_product' product.id %}" class="btn btn-warning btn-sm">
+                    <i class="fas fa-edit"></i> Редактировать
+                </a>
+                <a href="{% url 'shop:admin_delete_product' product.id %}" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash"></i> Удалить
+                </a>
+            {% endif %}
+        </div>
+        
+        {% if product.category %}
+        <div class="product-category">
+            <small>Категория: {{ product.category.name }}</small>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <h2>Товары скоро появятся!</h2>
+    <p>Мы работаем над наполнением каталога. Скоро здесь будут представлены лучшие товары для вашего дома.</p>
+    <a href="{% url 'shop:home' %}" class="btn btn-primary">Вернуться на главную</a>
+</div>
+{% endif %}
+
+<div class="action-section">
+    <a href="{% url 'shop:home' %}" class="btn btn-secondary">Вернуться на главную</a>
+    <a href="{% url 'shop:catalog' %}" class="btn btn-primary">Полный каталог</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}

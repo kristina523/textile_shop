@@ -1,0 +1,327 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1><i class="fas fa-edit"></i> Редактировать товар</h1>
+                <p>{{ product.name }}</p>
+            </div>
+            <div class="admin-nav">
+                <a href="{% url 'shop:admin_products' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Назад к списку
+                </a>
+                <a href="{% url 'shop:product_detail' product.id %}" class="btn btn-info">
+                    <i class="fas fa-eye"></i> Просмотр
+                </a>
+            </div>
+        </div>
+
+        <!-- Форма редактирования товара -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fas fa-edit"></i> Информация о товаре</h3>
+            </div>
+            <div class="admin-card-body">
+                <form method="post" enctype="multipart/form-data" class="product-form">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <!-- Основная информация -->
+                        <div class="col-lg-8">
+                            <div class="form-section">
+                                <h4><i class="fas fa-info-circle"></i> Основная информация</h4>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                                            {{ form.name }}
+                                            {% if form.name.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.name.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.sku.id_for_label }}">{{ form.sku.label }}</label>
+                                            {{ form.sku }}
+                                            {% if form.sku.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.sku.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.short_description.id_for_label }}">{{ form.short_description.label }}</label>
+                                    {{ form.short_description }}
+                                    {% if form.short_description.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.short_description.errors %}
+                                                <span class="error">{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                                    {{ form.description }}
+                                    {% if form.description.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.description.errors %}
+                                                <span class="error">{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.subcategory.id_for_label }}">{{ form.subcategory.label }}</label>
+                                            {{ form.subcategory }}
+                                            {% if form.subcategory.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.subcategory.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.material.id_for_label }}">{{ form.material.label }}</label>
+                                            {{ form.material }}
+                                            {% if form.material.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.material.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4><i class="fas fa-tags"></i> Цены и характеристики</h4>
+                                
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="{{ form.price.id_for_label }}">{{ form.price.label }}</label>
+                                            {{ form.price }}
+                                            {% if form.price.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.price.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="{{ form.discount_price.id_for_label }}">{{ form.discount_price.label }}</label>
+                                            {{ form.discount_price }}
+                                            {% if form.discount_price.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.discount_price.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="{{ form.weight.id_for_label }}">{{ form.weight.label }}</label>
+                                            {{ form.weight }}
+                                            {% if form.weight.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.weight.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.color.id_for_label }}">{{ form.color.label }}</label>
+                                            {{ form.color }}
+                                            {% if form.color.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.color.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="{{ form.size.id_for_label }}">{{ form.size.label }}</label>
+                                            {{ form.size }}
+                                            {% if form.size.errors %}
+                                                <div class="form-errors">
+                                                    {% for error in form.size.errors %}
+                                                        <span class="error">{{ error }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="{{ form.dimensions.id_for_label }}">{{ form.dimensions.label }}</label>
+                                    {{ form.dimensions }}
+                                    {% if form.dimensions.errors %}
+                                        <div class="form-errors">
+                                            {% for error in form.dimensions.errors %}
+                                                <span class="error">{{ error }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Дополнительные настройки -->
+                        <div class="col-lg-4">
+                            <div class="form-section">
+                                <h4><i class="fas fa-cog"></i> Настройки</h4>
+                                
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        {{ form.is_active }}
+                                        <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                                            {{ form.is_active.label }}
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        {{ form.is_featured }}
+                                        <label class="form-check-label" for="{{ form.is_featured.id_for_label }}">
+                                            {{ form.is_featured.label }}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4><i class="fas fa-image"></i> Текущие изображения</h4>
+                                {% if product.images.all %}
+                                    <div class="current-images">
+                                        {% for image in product.images.all %}
+                                        <div class="image-item">
+                                            <img src="{{ image.image.url }}" alt="{{ image.alt_text }}">
+                                            <div class="image-info">
+                                                <small>{{ image.alt_text|default:"Без описания" }}</small>
+                                                {% if image.is_primary %}
+                                                    <span class="badge badge-primary">Основное</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted">Изображения не добавлены</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-section">
+                                <h4><i class="fas fa-chart-line"></i> Статистика</h4>
+                                <div class="stats">
+                                    <div class="stat-item">
+                                        <strong>Рейтинг:</strong>
+                                        <div class="rating">
+                                            {% for i in "12345" %}
+                                                {% if forloop.counter <= product.rating %}
+                                                    <i class="fas fa-star text-warning"></i>
+                                                {% else %}
+                                                    <i class="far fa-star text-muted"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                            <span>({{ product.review_count }} отзывов)</span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <strong>Создан:</strong> {{ product.created_at|date:"d.m.Y H:i" }}
+                                    </div>
+                                    <div class="stat-item">
+                                        <strong>Обновлен:</strong> {{ product.updated_at|date:"d.m.Y H:i" }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4><i class="fas fa-save"></i> Сохранение</h4>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-save"></i> Сохранить изменения
+                                    </button>
+                                    <a href="{% url 'shop:admin_products' %}" class="btn btn-secondary btn-lg">
+                                        <i class="fas fa-times"></i> Отмена
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Предварительный просмотр цены
+    const priceInput = document.getElementById('{{ form.price.id_for_label }}');
+    const discountInput = document.getElementById('{{ form.discount_price.id_for_label }}');
+    
+    function updatePricePreview() {
+        const price = parseFloat(priceInput.value) || 0;
+        const discount = parseFloat(discountInput.value) || 0;
+        
+        if (discount > 0 && discount < price) {
+            const savings = price - discount;
+            const percentage = Math.round((savings / price) * 100);
+            console.log(`Экономия: ${savings.toFixed(2)} ₽ (${percentage}%)`);
+        }
+    }
+    
+    priceInput.addEventListener('input', updatePricePreview);
+    discountInput.addEventListener('input', updatePricePreview);
+});
+</script>
+{% endblock %}

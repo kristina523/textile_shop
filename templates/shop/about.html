@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О нас - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<h1>О нашей компании</h1>
+
+<div class="about-content">
+    <div class="card">
+        <h2>Наша история</h2>
+        <p>Мы - ведущий поставщик домашнего текстиля и постельного белья в регионе. Наша компания работает уже более 10 лет и за это время заслужила доверие тысяч клиентов.</p>
+    </div>
+    
+    <div class="card">
+        <h2>Наша миссия</h2>
+        <p>Создавать уют и комфорт в каждом доме, предлагая качественные товары по доступным ценам.</p>
+    </div>
+    
+    <div class="card">
+        <h2>Наши преимущества</h2>
+        <div class="advantages-grid">
+            <div class="advantage-item">🌟 Широкий ассортимент товаров</div>
+            <div class="advantage-item">🎯 Качественные материалы</div>
+            <div class="advantage-item">💰 Доступные цены</div>
+            <div class="advantage-item">🚚 Быстрая доставка</div>
+            <div class="advantage-item">🛡️ Гарантия качества</div>
+            <div class="advantage-item">👥 Профессиональная команда</div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Наши ценности</h2>
+        <ul>
+            <li>Качество превыше всего</li>
+            <li>Клиент всегда прав</li>
+            <li>Инновации в дизайне</li>
+            <li>Экологичность материалов</li>
+            <li>Ответственность перед обществом</li>
+        </ul>
+    </div>
+</div>
+
+<div class="action-section">
+    <a href="{% url 'shop:home' %}" class="btn btn-primary">Вернуться на главную</a>
+    <a href="{% url 'shop:products' %}" class="btn btn-success">Посмотреть товары</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}

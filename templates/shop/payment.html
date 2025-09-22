@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Способы оплаты</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-8">
+        <div class="card">
+            <div class="card-body">
+                <h3>Онлайн оплата</h3>
+                
+                <div class="row">
+                    <div class="col-6">
+                        <h4>💳 Банковские карты</h4>
+                        <ul>
+                            <li>Visa, MasterCard, МИР</li>
+                            <li>Безопасная оплата</li>
+                            <li>Мгновенное подтверждение</li>
+                            <li>Возврат в течение 14 дней</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-6">
+                        <h4>📱 Электронные кошельки</h4>
+                        <ul>
+                            <li>ЮMoney (Яндекс.Деньги)</li>
+                            <li>QIWI кошелек</li>
+                            <li>WebMoney</li>
+                            <li>PayPal</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Оплата при получении</h3>
+                <div class="row">
+                    <div class="col-6">
+                        <h4>💰 Наличными</h4>
+                        <ul>
+                            <li>Курьеру при доставке</li>
+                            <li>В пункте самовывоза</li>
+                            <li>Сдача до 5000 ₽</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-6">
+                        <h4>💳 Картой при получении</h4>
+                        <ul>
+                            <li>Терминал курьера</li>
+                            <li>Терминал в магазине</li>
+                            <li>Все виды карт</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Банковские переводы</h3>
+                <ul>
+                    <li>Перевод на карту Сбербанка</li>
+                    <li>Перевод через интернет-банк</li>
+                    <li>Оплата через мобильное приложение</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-4">
+        <div class="card">
+            <div class="card-body">
+                <h3>Безопасность</h3>
+                <ul>
+                    <li>✅ SSL-шифрование</li>
+                    <li>✅ PCI DSS сертификация</li>
+                    <li>✅ Защита данных</li>
+                    <li>✅ Мониторинг транзакций</li>
+                </ul>
+                
+                <h3>Гарантии</h3>
+                <ul>
+                    <li>Возврат средств в течение 14 дней</li>
+                    <li>Защита покупателя</li>
+                    <li>Страхование платежей</li>
+                </ul>
+                
+                <h3>Поддержка</h3>
+                <p>📞 +7 (495) 123-45-67<br>
+                📧 payment@textile-shop.ru<br>
+                💬 Онлайн-чат</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}

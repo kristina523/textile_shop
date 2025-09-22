@@ -1,0 +1,246 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1><i class="fas fa-shopping-cart"></i> Заказ #{{ order.id }}</h1>
+                <p>Детальная информация о заказе</p>
+            </div>
+            <div class="admin-nav">
+                <a href="{% url 'shop:admin_orders' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Назад к списку
+                </a>
+                <a href="{% url 'shop:admin_dashboard' %}" class="btn btn-info">
+                    <i class="fas fa-tachometer-alt"></i> Админ-панель
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Информация о заказе -->
+            <div class="col-lg-8">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-info-circle"></i> Информация о заказе</h3>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <strong>Номер заказа:</strong> #{{ order.id }}
+                                </div>
+                                <div class="info-item">
+                                    <strong>Дата создания:</strong> {{ order.created_at|date:"d.m.Y H:i" }}
+                                </div>
+                                <div class="info-item">
+                                    <strong>Статус:</strong>
+                                    <span class="badge 
+                                        {% if order.status == 'pending' %}bg-warning
+                                        {% elif order.status == 'processing' %}bg-info
+                                        {% elif order.status == 'shipped' %}bg-primary
+                                        {% elif order.status == 'delivered' %}bg-success
+                                        {% elif order.status == 'cancelled' %}bg-danger
+                                        {% else %}bg-secondary{% endif %}">
+                                        {{ order.get_status_display }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <strong>Общая сумма:</strong> {{ order.total_price|floatformat:2 }} ₽
+                                </div>
+                                <div class="info-item">
+                                    <strong>Способ доставки:</strong> {{ order.get_delivery_method_display }}
+                                </div>
+                                <div class="info-item">
+                                    <strong>Адрес доставки:</strong> {{ order.delivery_address|default:"Не указан" }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if order.notes %}
+                        <div class="info-item mt-3">
+                            <strong>Примечания:</strong>
+                            <div class="notes-content">{{ order.notes }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Товары в заказе -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-box"></i> Товары в заказе</h3>
+                    </div>
+                    <div class="admin-card-body">
+                        {% if order.items.all %}
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Товар</th>
+                                            <th>Количество</th>
+                                            <th>Цена за шт.</th>
+                                            <th>Сумма</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in order.items.all %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ item.product.name }}</strong>
+                                                {% if item.product.sku %}
+                                                    <br><small class="text-muted">Артикул: {{ item.product.sku }}</small>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ item.quantity }}</td>
+                                            <td>{{ item.price|floatformat:2 }} ₽</td>
+                                            <td><strong>{{ item.get_cost|floatformat:2 }} ₽</strong></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="table-primary">
+                                            <th colspan="3">Итого:</th>
+                                            <th>{{ order.total_price|floatformat:2 }} ₽</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="empty-state">
+                                <i class="fas fa-box fa-2x"></i>
+                                <p>Товары в заказе не найдены</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель управления -->
+            <div class="col-lg-4">
+                <!-- Изменение статуса -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-cogs"></i> Управление заказом</h3>
+                    </div>
+                    <div class="admin-card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="status">Изменить статус:</label>
+                                <select name="status" id="status" class="form-control">
+                                    {% for value, label in status_choices %}
+                                        <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-save"></i> Обновить статус
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Информация о клиенте -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-user"></i> Информация о клиенте</h3>
+                    </div>
+                    <div class="admin-card-body">
+                        {% if order.user %}
+                            <div class="info-item">
+                                <strong>Имя:</strong> {{ order.user.first_name|default:"Не указано" }}
+                            </div>
+                            <div class="info-item">
+                                <strong>Фамилия:</strong> {{ order.user.last_name|default:"Не указано" }}
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong> {{ order.user.email|default:"Не указан" }}
+                            </div>
+                            <div class="info-item">
+                                <strong>Телефон:</strong> {{ order.phone|default:"Не указан" }}
+                            </div>
+                            <div class="info-item">
+                                <strong>Дата регистрации:</strong> {{ order.user.date_joined|date:"d.m.Y" }}
+                            </div>
+                        {% else %}
+                            <div class="info-item">
+                                <strong>Тип клиента:</strong> Гость
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong> {{ order.email|default:"Не указан" }}
+                            </div>
+                            <div class="info-item">
+                                <strong>Телефон:</strong> {{ order.phone|default:"Не указан" }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Быстрые действия -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3><i class="fas fa-bolt"></i> Быстрые действия</h3>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'shop:admin_orders' %}?status=pending" class="btn btn-outline-warning">
+                                <i class="fas fa-clock"></i> Ожидающие заказы
+                            </a>
+                            <a href="{% url 'shop:admin_orders' %}?status=processing" class="btn btn-outline-info">
+                                <i class="fas fa-cog"></i> В обработке
+                            </a>
+                            <a href="{% url 'shop:admin_orders' %}?status=shipped" class="btn btn-outline-primary">
+                                <i class="fas fa-truck"></i> В доставке
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<style>
+.info-item {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.notes-content {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6c757d;
+}
+
+.empty-state i {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+</style>
+{% endblock %}

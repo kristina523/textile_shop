@@ -1,0 +1,334 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <div class="container">
+        <!-- Заголовок корзины -->
+        <div class="cart-header">
+            <div class="cart-title">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h1>Корзина покупок</h1>
+            </div>
+            <div class="cart-breadcrumb">
+                <a href="{% url 'shop:catalog' %}">Каталог</a>
+                <span>/</span>
+                <span>Корзина</span>
+            </div>
+        </div>
+
+        {% if cart %}
+            <div class="cart-content">
+                <div class="cart-items-section">
+                    <div class="cart-items-header">
+                        <h3>Товары в корзине</h3>
+                        <span class="items-count">{{ cart|length }} товар(ов)</span>
+                    </div>
+
+                    <form method="post" action="{% url 'shop:cart_detail' %}" class="cart-form">
+                        {% csrf_token %}
+                        <div class="cart-items">
+                            {% for item in cart_items %}
+                                <div class="cart-item" data-product-id="{{ item.product.id }}">
+                                    <div class="cart-item-image">
+                                        {% if item.product.images.first %}
+                                            <img src="{{ item.product.images.first.image.url }}" 
+                                                 alt="{{ item.product.name }}" 
+                                                 class="product-image">
+                                        {% else %}
+                                            <div class="no-image">
+                                                <i class="fas fa-image"></i>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="cart-item-details">
+                                        <div class="product-info">
+                                            <h4 class="product-name">
+                                                <a href="{% url 'shop:product_detail' item.product.id %}">
+                                                    {{ item.product.name }}
+                                                </a>
+                                            </h4>
+                                            <div class="product-meta">
+                                                <span class="product-sku">Артикул: {{ item.product.sku }}</span>
+                                                {% if item.product.material %}
+                                                    <span class="product-material">Материал: {{ item.product.material }}</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="cart-item-controls">
+                                            <div class="quantity-control">
+                                                <label>Количество:</label>
+                                                <div class="quantity-input-group">
+                                                    <button type="button" class="quantity-btn quantity-decrease" data-product-id="{{ item.product.id }}">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                    <input type="number" 
+                                                           name="{{ item.product.id }}" 
+                                                           value="{{ item.quantity }}" 
+                                                           min="1" 
+                                                           max="99" 
+                                                           class="quantity-input"
+                                                           data-product-id="{{ item.product.id }}">
+                                                    <button type="button" class="quantity-btn quantity-increase" data-product-id="{{ item.product.id }}">
+                                                        <i class="fas fa-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="price-info">
+                                                <div class="unit-price">
+                                                    <span class="price-label">Цена за шт:</span>
+                                                    <span class="price-value">{{ item.price|floatformat:2 }} ₽</span>
+                                                </div>
+                                                <div class="total-price">
+                                                    <span class="price-label">Сумма:</span>
+                                                    <span class="price-value total">{{ item.total_price|floatformat:2 }} ₽</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="item-actions">
+                                                <button type="button" class="remove-item-btn" data-product-id="{{ item.product.id }}" title="Удалить товар">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="cart-actions">
+                            <button type="submit" class="btn btn-primary update-cart-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                Обновить корзину
+                            </button>
+                            <button type="button" class="btn btn-outline-danger clear-cart-btn" onclick="return confirm('Вы уверены, что хотите очистить корзину?')">
+                                <i class="fas fa-trash-alt"></i>
+                                Очистить корзину
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="cart-summary-section">
+                    <div class="cart-summary">
+                        <div class="summary-header">
+                            <h3>Итого к оплате</h3>
+                        </div>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span class="summary-label">Товаров в корзине:</span>
+                                <span class="summary-value">{{ cart|length }} шт.</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Общее количество:</span>
+                                <span class="summary-value">{{ cart.get_total_quantity }} шт.</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span class="summary-label">К оплате:</span>
+                                <span class="summary-value total-amount">{{ cart.get_total_price|floatformat:2 }} ₽</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-actions">
+                            <a href="{% url 'shop:order_create' %}" class="btn btn-success btn-lg checkout-btn">
+                                <i class="fas fa-credit-card"></i>
+                                Оформить заказ
+                            </a>
+                            <a href="{% url 'shop:catalog' %}" class="btn btn-outline-secondary continue-shopping-btn">
+                                <i class="fas fa-arrow-left"></i>
+                                Продолжить покупки
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Информация о доставке -->
+                    <div class="delivery-info">
+                        <div class="info-header">
+                            <i class="fas fa-truck"></i>
+                            <h4>Информация о доставке</h4>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Бесплатная доставка от 3000 ₽</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-store"></i>
+                                <span>Самовывоз из магазина</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-motorcycle"></i>
+                                <span>Курьерская доставка</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Гарантия качества</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Промокод -->
+                    <div class="promo-code-section">
+                        <div class="promo-header">
+                            <i class="fas fa-tag"></i>
+                            <h4>Промокод</h4>
+                        </div>
+                        <div class="promo-form">
+                            <input type="text" placeholder="Введите промокод" class="promo-input">
+                            <button type="button" class="btn btn-outline-primary promo-btn">Применить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>Ваша корзина пуста</h2>
+                <p>Добавьте товары в корзину, чтобы продолжить покупки</p>
+                <div class="empty-cart-actions">
+                    <a href="{% url 'shop:catalog' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shopping-bag"></i>
+                        Перейти к покупкам
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения удаления -->
+<div class="modal fade" id="removeItemModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Удаление товара</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите удалить этот товар из корзины?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-danger" id="confirmRemove">Удалить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Обработка кнопок изменения количества
+    document.querySelectorAll('.quantity-increase').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = this.dataset.productId;
+            const input = document.querySelector(`input[name="${productId}"]`);
+            const currentValue = parseInt(input.value);
+            if (currentValue < 99) {
+                input.value = currentValue + 1;
+                updateItemTotal(productId);
+            }
+        });
+    });
+
+    document.querySelectorAll('.quantity-decrease').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = this.dataset.productId;
+            const input = document.querySelector(`input[name="${productId}"]`);
+            const currentValue = parseInt(input.value);
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+                updateItemTotal(productId);
+            }
+        });
+    });
+
+    // Обработка изменения количества через input
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', function() {
+            const productId = this.dataset.productId;
+            updateItemTotal(productId);
+        });
+    });
+
+    // Обработка кнопок удаления товара
+    document.querySelectorAll('.remove-item-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = this.dataset.productId;
+            const modal = new bootstrap.Modal(document.getElementById('removeItemModal'));
+            modal.show();
+            
+            document.getElementById('confirmRemove').onclick = function() {
+                // Здесь можно добавить AJAX запрос для удаления товара
+                window.location.href = `/cart/remove/${productId}/`;
+            };
+        });
+    });
+
+    // Функция обновления общей суммы товара
+    function updateItemTotal(productId) {
+        const input = document.querySelector(`input[name="${productId}"]`);
+        const quantity = parseInt(input.value);
+        const cartItem = document.querySelector(`[data-product-id="${productId}"]`);
+        const unitPriceElement = cartItem.querySelector('.unit-price .price-value');
+        const totalPriceElement = cartItem.querySelector('.total-price .price-value.total');
+        
+        if (unitPriceElement && totalPriceElement) {
+            const unitPrice = parseFloat(unitPriceElement.textContent.replace(' ₽', '').replace(',', '.'));
+            const totalPrice = unitPrice * quantity;
+            totalPriceElement.textContent = totalPrice.toFixed(2) + ' ₽';
+        }
+    }
+
+    // Анимация появления элементов корзины
+    const cartItems = document.querySelectorAll('.cart-item');
+    cartItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.1}s`;
+    });
+
+    // Обработка промокода
+    document.querySelector('.promo-btn').addEventListener('click', function() {
+        const promoInput = document.querySelector('.promo-input');
+        const promoCode = promoInput.value.trim();
+        
+        if (promoCode) {
+            // Здесь можно добавить AJAX запрос для проверки промокода
+            console.log('Промокод:', promoCode);
+            // Показать уведомление
+            showNotification('Промокод проверяется...', 'info');
+        }
+    });
+
+    // Функция показа уведомлений
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 100);
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+});
+</script>
+
+<!-- Подключение дополнительного JavaScript для корзины -->
+<script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,428 @@
+/* ========================================
+   СТРАНИЦЫ КОНТАКТОВ, КАТЕГОРИЙ, КАТАЛОГА И КАРТЫ
+   ======================================== */
+
+/* Заголовок страницы */
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+    padding: var(--spacing-xxl);
+    background: var(--primary-gradient);
+    color: var(--white);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+.page-header h1 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.page-header p {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+/* Сетка контактов */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin: var(--spacing-xl) 0;
+}
+
+.contact-card {
+    background: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    transform: scaleX(0);
+    transition: transform var(--transition-normal);
+}
+
+.contact-card:hover::before {
+    transform: scaleX(1);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.contact-card h2 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-xl);
+}
+
+.contact-info p {
+    margin: var(--spacing-sm) 0;
+    line-height: 1.5;
+    color: var(--gray);
+}
+
+.contact-info strong {
+    color: var(--dark-gray);
+    font-size: var(--font-size-lg);
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Сетка категорий */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-xl);
+    margin: var(--spacing-xl) 0;
+}
+
+.category-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.category-header {
+    background: var(--primary-gradient);
+    color: var(--white);
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.category-header h2 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.category-content {
+    padding: var(--spacing-xl);
+}
+
+.category-content p {
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+}
+
+.category-actions {
+    text-align: center;
+}
+
+/* Сетка товаров каталога */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin: var(--spacing-xl) 0;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.product-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: var(--spacing-xl);
+    text-align: center;
+}
+
+.product-header h3 {
+    margin: 0;
+    color: var(--dark-gray);
+    font-size: var(--font-size-lg);
+}
+
+.product-content {
+    padding: var(--spacing-xl);
+}
+
+.product-description {
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+}
+
+.product-price {
+    margin: var(--spacing-lg) 0;
+    font-size: var(--font-size-lg);
+    text-align: center;
+}
+
+.price-discount {
+    color: var(--danger-color);
+    font-weight: bold;
+    font-size: var(--font-size-xl);
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: var(--gray);
+    margin-left: var(--spacing-sm);
+}
+
+.price-normal {
+    color: var(--success-color);
+    font-weight: bold;
+    font-size: var(--font-size-xl);
+}
+
+.product-category {
+    text-align: center;
+    color: var(--gray);
+    font-style: italic;
+    font-size: var(--font-size-sm);
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: var(--radius-md);
+}
+
+.product-actions {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+}
+
+/* Статистика каталога */
+.catalog-header {
+    background: var(--primary-gradient);
+    color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    margin: var(--spacing-xl) 0;
+    text-align: center;
+}
+
+.catalog-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xxl);
+    flex-wrap: wrap;
+}
+
+.catalog-stats p {
+    font-size: var(--font-size-lg);
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Информация о карте */
+.map-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin: var(--spacing-xl) 0;
+}
+
+.transport-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.transport-item {
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+    transition: all var(--transition-normal);
+}
+
+.transport-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.transport-item h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--dark-gray);
+    font-size: var(--font-size-base);
+}
+
+.transport-item p {
+    margin: var(--spacing-xs) 0;
+    color: var(--gray);
+    font-size: var(--font-size-sm);
+}
+
+.parking-info ul {
+    padding-left: var(--spacing-xl);
+    margin: var(--spacing-lg) 0;
+}
+
+.parking-info li {
+    margin: var(--spacing-sm) 0;
+    color: var(--gray);
+    line-height: 1.5;
+}
+
+.schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.schedule-item {
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--success-color);
+    transition: all var(--transition-normal);
+}
+
+.schedule-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.schedule-item strong {
+    color: var(--dark-gray);
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+}
+
+.schedule-item p {
+    margin: var(--spacing-xs) 0;
+    color: var(--gray);
+    font-size: var(--font-size-sm);
+}
+
+/* Дополнительная информация */
+.additional-info {
+    margin: var(--spacing-xxl) 0;
+}
+
+.additional-info .card {
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-xl);
+    border-left: 4px solid var(--info-color);
+}
+
+.additional-info h2 {
+    color: var(--dark-gray);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Секции действий */
+.action-section {
+    text-align: center;
+    margin-top: var(--spacing-xxl);
+    padding: var(--spacing-xl);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-actions {
+    text-align: center;
+    margin-top: var(--spacing-xxl);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .page-header {
+        padding: var(--spacing-lg);
+    }
+    
+    .page-header h1 {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .contacts-grid,
+    .categories-grid,
+    .products-grid,
+    .map-info {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .contact-card,
+    .category-content,
+    .product-content {
+        padding: var(--spacing-lg);
+    }
+    
+    .catalog-stats {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+    }
+    
+    .transport-info,
+    .schedule {
+        grid-template-columns: 1fr;
+    }
+    
+    .additional-info .card {
+        padding: var(--spacing-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .contact-card,
+    .category-content,
+    .product-content {
+        padding: var(--spacing-md);
+    }
+    
+    .additional-info .card {
+        padding: var(--spacing-md);
+    }
+}

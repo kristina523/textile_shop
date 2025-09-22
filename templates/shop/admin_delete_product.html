@@ -1,0 +1,170 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ title_name }}{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="admin-header">
+            <div class="admin-title">
+                <h1><i class="fas fa-trash"></i> Удалить товар</h1>
+                <p>Подтверждение удаления товара</p>
+            </div>
+            <div class="admin-nav">
+                <a href="{% url 'shop:admin_products' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Назад к списку
+                </a>
+            </div>
+        </div>
+
+        <!-- Информация о товаре -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Подтверждение удаления</h3>
+            </div>
+            <div class="admin-card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="product-image-large">
+                            {% if product.images.first %}
+                                <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <div class="no-image-large">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="product-info">
+                            <h2>{{ product.name }}</h2>
+                            <div class="product-details">
+                                <div class="detail-item">
+                                    <strong>Артикул:</strong> {{ product.sku }}
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Категория:</strong> {{ product.subcategory.category.name }} / {{ product.subcategory.name }}
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Цена:</strong> {{ product.current_price|floatformat:2 }} ₽
+                                    {% if product.discount_price %}
+                                        <span class="text-success">(скидка {{ product.discount_percentage }}%)</span>
+                                    {% endif %}
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Статус:</strong>
+                                    {% if product.is_active %}
+                                        <span class="status-badge status-active">Активен</span>
+                                    {% else %}
+                                        <span class="status-badge status-inactive">Неактивен</span>
+                                    {% endif %}
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Рейтинг:</strong>
+                                    <div class="rating">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= product.rating %}
+                                                <i class="fas fa-star text-warning"></i>
+                                            {% else %}
+                                                <i class="far fa-star text-muted"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <span>({{ product.review_count }} отзывов)</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <strong>Создан:</strong> {{ product.created_at|date:"d.m.Y H:i" }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Предупреждение -->
+                <div class="alert alert-danger">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Внимание!</h4>
+                    <p>Вы собираетесь удалить товар <strong>"{{ product.name }}"</strong>. Это действие нельзя отменить!</p>
+                    <ul>
+                        <li>Товар будет полностью удален из базы данных</li>
+                        <li>Все связанные изображения будут удалены</li>
+                        <li>Отзывы о товаре будут удалены</li>
+                        <li>Товар исчезнет из всех заказов</li>
+                    </ul>
+                </div>
+
+                <!-- Форма удаления -->
+                <form method="post" class="delete-form">
+                    {% csrf_token %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('Вы уверены, что хотите удалить этот товар?')">
+                            <i class="fas fa-trash"></i> Да, удалить товар
+                        </button>
+                        <a href="{% url 'shop:admin_products' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Альтернативы -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h3><i class="fas fa-lightbulb"></i> Альтернативы удалению</h3>
+            </div>
+            <div class="admin-card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="alternative-option">
+                            <h4><i class="fas fa-eye-slash"></i> Скрыть товар</h4>
+                            <p>Вместо удаления можно просто скрыть товар от покупателей, изменив статус на "Неактивен".</p>
+                            <a href="{% url 'shop:admin_edit_product' product.id %}" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Редактировать товар
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alternative-option">
+                            <h4><i class="fas fa-archive"></i> Архивировать</h4>
+                            <p>Можно переместить товар в архив, изменив его категорию или добавив специальную пометку.</p>
+                            <a href="{% url 'shop:admin_edit_product' product.id %}" class="btn btn-info">
+                                <i class="fas fa-archive"></i> Архивировать
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Дополнительное подтверждение
+    const deleteForm = document.querySelector('.delete-form');
+    const deleteButton = deleteForm.querySelector('button[type="submit"]');
+    
+    deleteButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const productName = '{{ product.name|escapejs }}';
+        const confirmed = confirm(`Вы действительно хотите удалить товар "${productName}"?\n\nЭто действие нельзя отменить!`);
+        
+        if (confirmed) {
+            const doubleConfirmed = confirm('Последнее предупреждение!\n\nТовар будет удален навсегда. Продолжить?');
+            if (doubleConfirmed) {
+                deleteForm.submit();
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

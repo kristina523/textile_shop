@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Категории - Домашний текстиль и постельное белье{% endblock %}
+
+{% block content %}
+<h1>📂 Категории товаров</h1>
+
+{% if categories %}
+<div class="categories-grid">
+    {% for category in categories %}
+    <div class="category-card">
+        <div class="category-header">
+            <h2>{{ category.name }}</h2>
+        </div>
+        <div class="category-content">
+            <p>{{ category.description|truncatewords:30 }}</p>
+            <div class="category-actions">
+                <a href="{% url 'shop:products' %}?category={{ category.id }}" class="btn btn-primary">Посмотреть товары</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <h2>Категории в разработке</h2>
+    <p>Мы создаем удобную структуру каталога для вашего удобства. Скоро здесь появятся все категории товаров.</p>
+    <a href="{% url 'shop:products' %}" class="btn btn-primary">Посмотреть все товары</a>
+</div>
+{% endif %}
+
+<div class="action-section">
+    <a href="{% url 'shop:home' %}" class="btn btn-secondary">Вернуться на главную</a>
+    <a href="{% url 'shop:catalog' %}" class="btn btn-primary">Полный каталог</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
