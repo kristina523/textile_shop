@@ -1,0 +1,17 @@
+# Команды для подключения к GitHub (выполните после создания репозитория)
+
+# Замените YOUR_USERNAME и YOUR_REPO_NAME на ваши данные
+# Например: https://github.com/john123/django-textile-shop.git
+
+# 1. Добавить удаленный репозиторий
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+# 2. Переименовать ветку в main (современный стандарт)
+git branch -M main
+
+# 3. Загрузить код на GitHub
+git push -u origin main
+
+# После выполнения этих команд ваш код будет на GitHub!
+# Затем можно клонировать проект на PythonAnywhere:
+# git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
